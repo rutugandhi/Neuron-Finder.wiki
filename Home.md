@@ -1,32 +1,17 @@
-This project implemented many functions from the [Scikit-Image](https://scikit-image.org/) python module, also known as Skimage, developed for different types of image processing techniques. This project implemented two types of these techniques, transformations and filtering. 
-#### What was used:
-Here is an original image that will be transformed and filtered to demonstrate the purpose of using them. 
-  * ![Neuron Image](https://github.com/dsp-uga/team-hopper-p3/blob/master/images/img.png)
-  * Transformations:
-    * **Mean centering** the pixels to control the range of pixel values of the image by taking the mean and subtracting each pixel. This was to bring out similarly colored sections of the image, ideally the neurons. 
-    * These next two are implemented in the sup-package [exposure](http://scikit-image.org/docs/stable/api/skimage.exposure.html):
-      * **Histogram Equalization**: Takes an image and adjust it's intensities dependent on the image's histogram to improve the contrast by bringing emphasis on the darker areas. 
-      * ![Histogram Equalization Image](https://github.com/dsp-uga/team-hopper-p3/blob/master/images/hist_img.png)
-      * **Adaptive Histogram Equalization**: Is similar to Histogram Equalization such that it also adjust the image's intensities, but it adjust them according to the many histograms. This allows for local areas of the image to be adjusted according to the intensities around it. 
-      * ![Histogram Equalization Image](https://github.com/dsp-uga/team-hopper-p3/blob/master/images/adapthist_img.png)
-  * [Filters](http://scikit-image.org/docs/stable/api/skimage.filters.html):
-    * **Gaussian**: A noise reducing filter that returns an image based on the gaussian function
-    * **Median**: Also a noise reducing by returning the median of the image
-      * ![Histogram Equalization Image](https://github.com/dsp-uga/team-hopper-p3/blob/master/images/median_img.png)
+## UGA CSCI 8360 - Data Science Practicum
+## Project 3 - Neuron Finding
 
-#### Why use it? 
-The goal of preprocessing is to help bring out the important features, in this case the neurons, to make it easier for the model to predict the correct regions. The transformations that were used were used to bring out similarly shaded regions and or increase the contrast by adjusting the intensities. With doing this, you will notice that it brings out areas of the image which are not relevant. The added noise to the image could affect the model's performance, thus the use of the noise reducing filters. The image below was first fed into the histogram equalization function and then the median filter function to reduce some of the noise provided by the transformations. 
+This project has been done as a Part of CSCI 8360 - Data Science Practicum course during the Spring 2019 semester. The section underneath gives the problem definition, and the approach Team Hopper followed in addressing this problem.
+<br><br>
+**Authors:**  [Aashish Yadavally](https://github.com/aashishyadavally), [Caleb Crumley](https://github.com/crumleyc), [Rutu Gandhi](https://github.com/rutugandhi).
+* ![Sample train image and mask](https://github.com/dsp-uga/team-hopper-p3/blob/master/images/NeuronTrain.png)
 
-![Histogram Equalization Image](https://github.com/dsp-uga/team-hopper-p3/blob/master/images/hist_median_img.png)
-#### Using preprocessing in the program
-There are 3 command line arguments we implemented that deal with preprocessing: preprocess, transform, and filter. 
-  1. The `preprocess` argument is a boolean to tell the program if this run will contain preprocessing. 
-  2. The `transform` argument takes a string that signals which transformation to apply to the images before running it through the UNet and NMF. 
-     - `mean`: Apply mean centering to each image
-     - `hist`: Apply histogram equalization to each image 
-     - `adapthist`: Apply adaptive histogram equalization to each image
-     - `mean_hist`: Apply mean centering and then histogram equalization
-     - `mean_adapthist`: Apply mean centering and then adaptive histogram equalization
-  3. The `filter` parameter takes a string to signal which filter to apply 
-     - `gaus`: Apply the gaussian filter to the images
-     - `median`: Apply the median filter to the images
+The goal with this project was to detect the regions of neurons, in the given dataset containing images of the brain. To build a model that can detect a neuron regardless if it is firing or not. The dataset contained 19 different folders containing time series images of neurons for training. Each folder, or sample, belonged to one individual and contained over 3000 images.
+
+When the user runs the program, they have the option to preprocess the images for each individual set, before they are used for training. There are 9 samples that are used for testing and evaluating the model's accuracy. In order to train the model, the results were contained in JSON files that had the sample's name and a list of coordinates for each neuron within that sample (regions' files). 
+
+This project took the approach of using NonNegative Matrix Factorization and implementing a deep learning model, a UNet. The UNet is used to reduce down the training images to it's important features and built back up to a mask revealing the predicted regions for the sample. The NMF also extracts the features of the images, i.e. the neurons, by reducing the dimensionality. For more detailed descriptions about the preprocessing steps, the approaches we took, and the results we achieved, look at the other wiki pages linked below:
+  1. [Preprocessing](https://github.com/dsp-uga/team-hopper-p3/wiki/1.-Data-Preprocessing)
+  2. [UNet](https://github.com/dsp-uga/team-hopper-p3/wiki/3.-U-Net)
+  3. [Matrix Factorization Techniques](https://github.com/dsp-uga/team-hopper-p3/wiki/3.-Matrix-Factorization-Techniques)
+  4. [Results](https://github.com/dsp-uga/team-hopper-p3/wiki/5.-Results)
