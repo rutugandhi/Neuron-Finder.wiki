@@ -1,0 +1,7 @@
+In our experimentations with NMF, we realized that the number of components has an effect on the Recall. More number of components in the NMF technique leads to a higher Recall value. Also, upon decreasing the percentile parameter in NMF, which is the threshold for the selection of regions, there was an increase in the number of regions. However, this also leads to a decrease in Inclusion, considering Inclusion metric depends on the number of correct regions' predictions and the total number of regions predicted. We experimented with these values to arrive at optimal values so as to help increase our final score. 
+
+Taking these metrics into consideration, we achieved a score of 3.297 with NMF.
+
+We also implemented Sparse PCA, which performs similar to NMF. However, the technique was computationally extensive and it wasn't feasible to achieve results for all the test sets with this technique.
+
+We implemented UNet for this purpose, so as to generate masks - which we converted back to regions files, mainly using `bwbackground` function in Matlab. However, the results weren't upto the mark with this technique, and we believe that the reason might be our custom implementation for converting the masks back to regions, as we followed a straight-forward technique to do so, without taking into consideration the neurons which might be really close, and thus might have been predicted as a single neuron.
